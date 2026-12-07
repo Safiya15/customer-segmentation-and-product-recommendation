@@ -1,3 +1,6 @@
+import os
+
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 # Customer Segmentation & Product Recommendation System
 
 # Import Required Libraries
@@ -23,18 +26,18 @@ st.set_page_config(
 @st.cache_resource
 def load_models():
 
-    with open("customer_segmentation.pkl", "rb") as file:
+    with open(os.path.join(BASE_DIR, "customer_segmentation.pkl"), "rb") as file:
         kmeans = pickle.load(file)
 
-    with open("scaler.pkl", "rb") as file:
+    with open(os.path.join(BASE_DIR, "scaler.pkl"), "rb") as file:
         scaler = pickle.load(file)
 
     import gzip
 
-    with gzip.open("similarity_matrix.pkl.gz", "rb") as file:
+    with gzip.open(os.path.join(BASE_DIR, "similarity_matrix.pkl.gz"), "rb") as file:
         similarity_matrix = pickle.load(file)
 
-    with open("product_names.pkl", "rb") as file:
+    with open(os.path.join(BASE_DIR, "product_names.pkl"), "rb") as file:
         product_names = pickle.load(file)
 
     return kmeans, scaler, similarity_matrix, product_names
