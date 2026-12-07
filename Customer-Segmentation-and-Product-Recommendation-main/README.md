@@ -46,4 +46,4 @@ Unsupervised Machine Learning
 
 ## Developed By
 
-**Aakaash S Nair**
+Safiya Munshi
